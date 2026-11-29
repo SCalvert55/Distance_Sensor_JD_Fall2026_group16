@@ -27,10 +27,14 @@ void loop() {
   if (result.RangeStatus == 4) {
     Serial.println("Out of range");
   } else {
-    Serial.print(result.RangeMilliMeter);
-    Serial.println(" mm");
+    float distance = result.RangeMilliMeter / 1000.0;
 
-    lcd.print(result.RangeMilliMeter);
+    Serial.print(distance, 2);
+    Serial.println(" m");
+  
+    lcd.setCursor(0, 1);
+    lcd.print(distance, 2);
+    lcd.print(" m          ");
     lcd.print(" mm            ");
   }
 
